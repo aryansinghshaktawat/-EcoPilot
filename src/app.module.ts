@@ -1,8 +1,6 @@
 import { Module } from '@nestjs/common';
 import { join } from 'path';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { FirebaseModule } from './firebase/firebase.module';
 import { GeminiModule } from './gemini/gemini.module';
 import { FootprintModule } from './footprint/footprint.module';
@@ -16,7 +14,7 @@ import { FootprintModule } from './footprint/footprint.module';
     GeminiModule,
     FootprintModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}

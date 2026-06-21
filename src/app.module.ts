@@ -17,6 +17,7 @@ const rootPath = existsSync(dockerPublicPath) ? dockerPublicPath : localPublicPa
   imports: [
     ServeStaticModule.forRoot({
       rootPath: rootPath,
+      serveRoot: '/',
     }),
     ThrottlerModule.forRoot([{
       ttl: seconds(60),

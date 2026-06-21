@@ -2,16 +2,41 @@ import { Injectable, Logger } from '@nestjs/common';
 import { FirebaseService } from '../firebase/firebase.service';
 import { GeminiService } from '../gemini/gemini.service';
 
+/**
+ * Service mapping the computation of carbon scores, invocation of AI recommendations,
+ * and persistence of footprint records in Firebase Firestore.
+ */
 @Injectable()
 export class FootprintService {
-  private readonly logger = new Logger(FootprintService.name);
+  private readonly logger: Logger = new Logger(FootprintService.name);
 
+  /**
+   * Initializes dependencies required for calculation processing and logging.
+   *
+   * @param {FirebaseService} firebaseService - Reference to the Firestore db adapter.
+   * @param {GeminiService} geminiService - Reference to the Google Gen AI client.
+   */
   constructor(
     private readonly firebaseService: FirebaseService,
     private readonly geminiService: GeminiService,
   ) {}
 
-  async calculateAndLog(transport: number, energy: number, diet: string, userId?: string) {
+  /**
+   * Computes the carbon score based on inputs, requests tips from Gemini, logs
+   * the outcome to Firestore, and returns the score and recommendations.
+   *
+   * @param {number} transport - Daily driving distance in kilometers.
+   * @param {number} energy - Monthly home energy usage in kWh.
+   * @param {string} diet - Primary diet classification.
+   * @param {string} [userId] - Optional identifier of the logged-in user.
+   * @returns {Promise<{ score: number; tips: string[] }>} Calculations score and list of 3 tips.
+   */
+  async calculateAndLog(
+    transport: number,
+    energy: number,
+    diet: string,
+    userId?: string,
+  ): Promise<{ score: number; tips: string[] }> {
     // Diet factor daily estimates scaled for 30 days:
     // vegan: ~1.5 kg CO2e/day * 30 = 45
     // vegetarian: ~2.5 kg CO2e/day * 30 = 75

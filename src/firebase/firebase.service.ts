@@ -2,12 +2,22 @@ import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { initializeApp, getApps, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, Firestore } from 'firebase-admin/firestore';
 
+/**
+ * Service adapting Firebase Admin SDK services.
+ * Handles Firestore lifecycle initialization.
+ */
 @Injectable()
 export class FirebaseService implements OnModuleInit {
-  private readonly logger = new Logger(FirebaseService.name);
+  private readonly logger: Logger = new Logger(FirebaseService.name);
   private db: Firestore;
 
-  onModuleInit() {
+  /**
+   * NestJS lifecycle hook called when the module has been initialized.
+   * Resolves Firebase Admin configuration and connects to Firestore.
+   *
+   * @returns {void}
+   */
+  onModuleInit(): void {
     try {
       if (getApps().length === 0) {
         initializeApp({
@@ -26,6 +36,11 @@ export class FirebaseService implements OnModuleInit {
     this.db = getFirestore();
   }
 
+  /**
+   * Returns the initialized Firestore instance.
+   *
+   * @returns {Firestore} The Firestore db adapter instance.
+   */
   getFirestore(): Firestore {
     return this.db;
   }

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPilot - Carbon Footprint Calculator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 md:p-8">
+  <main class="w-full max-w-2xl bg-slate-900/80 backdrop-blur-md border border-emerald-500/20 rounded-2xl shadow-2xl p-6 md:p-10">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+        EcoPilot
+      </h1>
+      <p class="text-slate-400 mt-2 text-sm md:text-base">
+        Calculate your footprint and receive tailored AI-driven carbon reduction recommendations.
+      </p>
+    </header>
+
+    <!-- Form Section -->
+    <section aria-labelledby="form-title">
+      <h2 id="form-title" class="sr-only">Carbon Footprint Input Form</h2>
+      <form id="footprint-form" class="space-y-6">
+        <!-- Daily Driving -->
+        <div>
+          <label for="transport" class="block text-sm font-semibold text-emerald-300 mb-2">
+            Daily Driving distance (km)
+          </label>
+          <input
+            type="number"
+            id="transport"
+            name="transport"
+            min="0"
+            required
+            aria-required="true"
+            placeholder="e.g. 25"
+            class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+          />
+        </div>
+
+        <!-- Monthly Energy -->
+        <div>
+          <label for="energy" class="block text-sm font-semibold text-emerald-300 mb-2">
+            Monthly Energy usage (kWh)
+          </label>
+          <input
+            type="number"
+            id="energy"
+            name="energy"
+            min="0"
+            required
+            aria-required="true"
+            placeholder="e.g. 350"
+            class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+          />
+        </div>
+
+        <!-- Diet Type -->
+        <div>
+          <label for="diet" class="block text-sm font-semibold text-emerald-300 mb-2">
+            Primary Diet Type
+          </label>
+          <select
+            id="diet"
+            name="diet"
+            required
+            aria-required="true"
+            class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+          >
+            <option value="" disabled selected>Select diet type</option>
+            <option value="vegan">Vegan</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="omnivore">Omnivore</option>
+          </select>
+        </div>
+
+        <!-- Optional User ID -->
+        <div>
+          <label for="userId" class="block text-sm font-semibold text-emerald-300 mb-2">
+            User ID <span class="text-slate-500 font-normal">(Optional)</span>
+          </label>
+          <input
+            type="text"
+            id="userId"
+            name="userId"
+            placeholder="e.g. user_98765"
+            class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg shadow-lg hover:shadow-emerald-900/50 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-emerald-400"
+        >
+          Calculate My Footprint
+        </button>
+      </form>
+    </section>
+
+    <!-- Loading State (Accessible Live Region) -->
+    <div
+      id="loading-state"
+      aria-live="polite"
+      class="hidden flex flex-col items-center justify-center py-8 space-y-3"
+    >
+      <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-400"></div>
+      <p class="text-emerald-400 font-medium">Analyzing inputs and generating reduction recommendations...</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div
+      id="error-banner"
+      role="alert"
+      class="hidden mt-6 p-4 bg-red-900/50 border border-red-500/50 rounded-lg text-red-200 text-sm"
+    >
+    </div>
+
+    <!-- Results Section -->
+    <section
+      id="results-section"
+      aria-labelledby="results-title"
+      class="hidden mt-8 border-t border-slate-700/50 pt-8"
+    >
+      <div class="text-center mb-6">
+        <h3 id="results-title" class="text-xl font-semibold text-emerald-300">
+          Your Carbon Footprint Analysis
+        </h3>
+        <div class="mt-4 flex items-baseline justify-center space-x-2">
+          <span id="score-display" class="text-5xl font-extrabold text-white">0.00</span>
+          <span class="text-slate-400 font-medium text-lg">kg CO₂ / month</span>
+        </div>
+      </div>
+
+      <!-- Actionable AI Tips -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider">
+          AI-Generated Reduction Tips
+        </h4>
+        <ul id="tips-list" class="space-y-3">
+          <!-- Dynamically populated -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

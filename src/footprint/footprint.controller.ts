@@ -1,12 +1,6 @@
 import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
 import { FootprintService } from './footprint.service';
-
-interface CalculateFootprintDto {
-  transport: number;
-  energy: number;
-  diet: string;
-  userId?: string;
-}
+import { CalculateFootprintDto } from './dto/calculate-footprint.dto';
 
 @Controller('api/footprint')
 export class FootprintController {
